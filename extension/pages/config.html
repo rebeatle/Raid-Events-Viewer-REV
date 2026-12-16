@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raid Events Viewer - REV — Setup</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body class="config-page">
+
+  <!-- Language toggle -->
+  <div class="config-lang">
+    <button class="btn-ghost" id="btn-es" type="button">ES</button>
+    <button class="btn-ghost" id="btn-en" type="button">EN</button>
+  </div>
+
+  <div class="config-logo">
+    <h1>⚔ Raid Events Viewer - REV</h1>
+    <p id="logo-sub"></p>
+  </div>
+
+  <div class="wizard-card">
+
+    <!-- Steps indicator (hidden in settings mode) -->
+    <div class="steps-indicator" id="steps-indicator">
+      <div class="step-dot active" id="dot-1">1</div>
+      <div class="step-line" id="line-1"></div>
+      <div class="step-dot" id="dot-2">2</div>
+      <div class="step-line" id="line-2"></div>
+      <div class="step-dot" id="dot-3">3</div>
+    </div>
+
+    <!-- Step 0: Settings menu (returning user) -->
+    <div class="step-content" id="step-0">
+      <h2 id="s0-title"></h2>
+      <p id="s0-desc"></p>
+      <div class="settings-menu">
+        <button class="settings-btn" id="s0-btn-token" type="button">
+          <span class="settings-icon">🔑</span>
+          <span id="s0-label-token"></span>
+        </button>
+        <button class="settings-btn" id="s0-btn-apikey" type="button">
+          <span class="settings-icon">🗝</span>
+          <span id="s0-label-apikey"></span>
+        </button>
+        <button class="settings-btn" id="s0-btn-alarm" type="button">
+          <span class="settings-icon">⏰</span>
+          <span id="s0-label-alarm"></span>
+        </button>
+        <button class="settings-btn danger" id="s0-btn-logout" type="button">
+          <span class="settings-icon">🚪</span>
+          <span id="s0-label-logout"></span>
+        </button>
+        <button class="settings-btn back" id="s0-btn-back" type="button">
+          <span id="s0-label-back"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 1: Access Token -->
+    <div class="step-content" id="step-1">
+      <h2 id="s1-title"></h2>
+      <p id="s1-desc"></p>
+
+      <!-- Dos guías: automática (primera y recomendada) y manual -->
+      <div class="guide-tabs" id="guide-tabs">
+        <button class="guide-tab active" id="tab-auto" type="button"></button>
+        <button class="guide-tab" id="tab-manual" type="button"></button>
+      </div>
+
+      <div class="guide-panel" id="panel-auto">
+        <p class="guide-lead" id="auto-lead"></p>
+        <ol class="guide-list">
+          <li id="a1"></li>
+          <li id="a2"></li>
+          <li id="a3"></li>
+          <li id="a4"></li>
+        </ol>
+        <button class="btn-secondary" id="btn-recheck" type="button"></button>
+        <div id="auto-error" class="error-msg hidden"></div>
+      </div>
+
+      <div class="guide-panel hidden" id="panel-manual">
+        <p class="guide-lead" id="manual-lead"></p>
+        <ol class="guide-list">
+          <li id="i1"></li>
+          <li id="i2"></li>
+          <li id="i3"></li>
+          <li id="i4"></li>
+          <li id="i5"></li>
+          <li id="i6"></li>
+          <li id="i7"></li>
+          <li id="i8"></li>
+          <li id="i9"></li>
+        </ol>
+        <p class="step-hint" id="instr-note"></p>
+
+        <input id="inp-token" type="text" autocomplete="off" spellcheck="false">
+        <div id="token-info" class="success-msg hidden"></div>
+        <div id="token-error" class="error-msg hidden"></div>
+
+        <div class="step-actions">
+          <button class="btn-secondary hidden" id="btn-cancelar-token" type="button"></button>
+          <button class="btn-primary" id="btn-verificar" type="button"></button>
+        </div>
+      </div>
+
+      <div id="servers-preview" class="hidden">
+        <div class="success-msg" id="servers-ok-msg"></div>
+        <div class="server-list" id="server-list"></div>
+      </div>
+    </div>
+
+    <!-- Step 2: API Key -->
+    <div class="step-content" id="step-2">
+      <h2><span id="s2-title"></span> <span class="opt" id="s2-opt"></span></h2>
+      <p id="s2-desc"></p>
+      <p id="s2-how" class="step-hint"></p>
+
+      <input id="inp-apikey" type="text" autocomplete="off" spellcheck="false">
+
+      <div class="step-actions">
+        <button class="btn-secondary" id="btn-saltar" type="button"></button>
+        <button class="btn-primary" id="btn-continuar" type="button"></button>
+      </div>
+    </div>
+
+    <!-- Step: Raid alarm -->
+    <div class="step-content" id="step-alarm">
+      <h2 id="alarm-title"></h2>
+      <p id="alarm-desc"></p>
+
+      <label class="alarm-label" for="sel-alarm" id="alarm-label"></label>
+      <select id="sel-alarm">
+        <option value="0" data-i18n-opt="alarmOff"></option>
+        <option value="15" data-i18n-opt="alarm15"></option>
+        <option value="30" data-i18n-opt="alarm30"></option>
+        <option value="60" data-i18n-opt="alarm60"></option>
+        <option value="custom" data-i18n-opt="alarmCustom"></option>
+      </select>
+
+      <div class="alarm-custom hidden" id="alarm-custom-wrap">
+        <input id="inp-alarm-custom" type="number" min="1" max="1440" step="1" autocomplete="off">
+        <span class="alarm-unit" data-i18n="alarmUnit"></span>
+      </div>
+
+      <div id="alarm-error" class="error-msg hidden"></div>
+      <p class="step-hint" id="alarm-hint"></p>
+
+      <div class="step-actions">
+        <button class="btn-secondary" id="btn-alarm-cancel" type="button"></button>
+        <button class="btn-primary" id="btn-alarm-save" type="button"></button>
+      </div>
+    </div>
+
+    <!-- Step 3: Confirmation -->
+    <div class="step-content" id="step-3">
+      <h2 id="s3-title"></h2>
+      <p id="s3-desc"></p>
+      <div class="server-list" id="server-list-final"></div>
+      <div class="step-actions">
+        <button class="btn-primary" id="btn-entrar" type="button"></button>
+      </div>
+    </div>
+
+  </div><!-- /wizard-card -->
+
+  <footer class="config-footer">
+    <button class="btn-ghost" id="btn-info" type="button">ℹ <span data-i18n="btnInfo"></span></button>
+  </footer>
+
+  <script type="module" src="config.js"></script>
+</body>
+</html>

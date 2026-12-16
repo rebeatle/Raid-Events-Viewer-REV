@@ -59,7 +59,7 @@
 <main>
 
   <h1>Privacy Policy — Raid Events Viewer - REV</h1>
-  <p class="updated">Last updated: December 2, 2026</p>
+  <p class="updated">Last updated: December 12, 2026</p>
 
   <p>Raid Events Viewer - REV is a browser extension that shows the Raid Helper events of every
   Discord server you belong to in a single table.</p>
@@ -86,9 +86,14 @@
         <td>In memory while the page is open</td>
       </tr>
       <tr>
-        <td>Language and UI flags</td>
+        <td>Language, UI flags and alarm preference</td>
         <td>Your choices in the extension</td>
         <td><code>chrome.storage.local</code> on your device</td>
+      </tr>
+      <tr>
+        <td>Events and rosters for the optional WoW addon</td>
+        <td>Requested from the Raid Helper API</td>
+        <td><code>Data.lua</code> in the folder you choose on your device, only if you enable the export</td>
       </tr>
     </tbody>
   </table>
@@ -101,6 +106,9 @@
     <li>No advertising and no selling or sharing of data.</li>
     <li>No collection of Discord passwords, emails or payment information.</li>
     <li>No remote code: the extension runs only the files shipped in the package.</li>
+    <li>No upload of the WoW addon file: the optional export writes <code>Data.lua</code> locally in
+    the folder you choose. It never leaves your device, and your token or API key are never written
+    to it.</li>
   </ul>
 
   <h2>3. Network requests</h2>
@@ -109,6 +117,9 @@
   use in your browser, to retrieve your servers, events and sign-up details. Those requests
   go directly from your browser to Raid Helper; they do not pass through any server owned by
   the developer.</p>
+  <p>If you enable the WoW addon export, the extension writes a <code>Data.lua</code> file in the
+  local folder you selected. That is a local file write, not a network request, and it adds no
+  permission to the extension manifest (it uses the browser's File System Access prompt).</p>
 
   <h2>4. Retention and deletion</h2>
   <p>Your credentials remain stored until you delete them. You can:</p>
@@ -117,13 +128,17 @@
     <li>uninstall the extension (Chrome deletes its local storage), or</li>
     <li>clear the extension data from <code>chrome://extensions</code>.</li>
   </ul>
+  <p>If you enabled the WoW addon export, the <code>Data.lua</code> file remains in the folder
+  you chose until you delete it. Disabling the export stops future writes; it does not delete
+  the existing file.</p>
 
   <h2>5. Permissions and why they are needed</h2>
   <table>
     <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
     <tbody>
-      <tr><td><code>storage</code></td><td>Save your token, optional API key and language locally.</td></tr>
-      <tr><td><code>notifications</code></td><td>Show one confirmation when your token is captured.</td></tr>
+      <tr><td><code>storage</code></td><td>Save your token, optional API key, language and alarm preference locally.</td></tr>
+      <tr><td><code>notifications</code></td><td>Show a confirmation when your token is captured and the optional raid reminder.</td></tr>
+      <tr><td><code>alarms</code></td><td>Schedule the optional reminder X minutes before a raid starts, even if the dashboard is closed.</td></tr>
       <tr><td><code>https://raid-helper.xyz/*</code></td><td>Call the Raid Helper API with your own credentials.</td></tr>
     </tbody>
   </table>
@@ -142,7 +157,7 @@
   <hr>
 
   <h1 lang="es">Política de Privacidad — Raid Events Viewer - REV</h1>
-  <p class="updated" lang="es">Última actualización: 2 de diciembre de 2026</p>
+  <p class="updated" lang="es">Última actualización: 12 de diciembre de 2026</p>
 
   <div lang="es">
     <p>Raid Events Viewer - REV es una extensión de navegador que muestra en una sola tabla los
@@ -168,9 +183,14 @@
           <td>En memoria mientras la página está abierta</td>
         </tr>
         <tr>
-          <td>Idioma y preferencias de la interfaz</td>
+          <td>Idioma, preferencias de la interfaz y alarma de raids</td>
           <td>Tus elecciones en la extensión</td>
           <td><code>chrome.storage.local</code> en tu dispositivo</td>
+        </tr>
+        <tr>
+          <td>Eventos y rosters para el addon de WoW opcional</td>
+          <td>Se piden a la API de Raid Helper</td>
+          <td><code>Data.lua</code> en la carpeta que elegís en tu dispositivo, solo si activás la exportación</td>
         </tr>
       </tbody>
     </table>
@@ -183,6 +203,9 @@
       <li>Sin publicidad y sin venta ni cesión de datos.</li>
       <li>No recolecta contraseñas de Discord, correos ni datos de pago.</li>
       <li>Sin código remoto: solo ejecuta los archivos incluidos en el paquete.</li>
+      <li>Sin subida del archivo del addon de WoW: la exportación opcional escribe
+      <code>Data.lua</code> localmente en la carpeta que elegís. Nunca sale de tu dispositivo, y
+      el token y la API key no se escriben en ese archivo.</li>
     </ul>
 
     <h2>3. Pedidos de red</h2>
@@ -190,6 +213,10 @@
     <code>https://raid-helper.xyz</code>, el mismo servicio que ya usás en el navegador, para
     obtener tus servidores, eventos y anotados. Esos pedidos van directo de tu navegador a
     Raid Helper; no pasan por ningún servidor del desarrollador.</p>
+    <p>Si activás la exportación al addon de WoW, la extensión escribe un archivo
+    <code>Data.lua</code> en la carpeta local que elegiste. Es una escritura local, no un pedido
+    de red, y no agrega permisos al manifest de la extensión (usa el diálogo de File System
+    Access del navegador).</p>
 
     <h2>4. Retención y borrado</h2>
     <p>Tus credenciales quedan guardadas hasta que las borres. Podés:</p>
@@ -198,13 +225,17 @@
       <li>desinstalar la extensión (Chrome borra su storage local), o</li>
       <li>limpiar los datos de la extensión desde <code>chrome://extensions</code>.</li>
     </ul>
+    <p>Si activaste la exportación al addon de WoW, el archivo <code>Data.lua</code> queda en la
+    carpeta que elegiste hasta que lo borres. Desactivar la exportación frena las escrituras
+    futuras, pero no borra el archivo existente.</p>
 
     <h2>5. Permisos y por qué</h2>
     <table>
       <thead><tr><th>Permiso</th><th>Para qué</th></tr></thead>
       <tbody>
-        <tr><td><code>storage</code></td><td>Guardar localmente tu token, la API key opcional y el idioma.</td></tr>
-        <tr><td><code>notifications</code></td><td>Mostrar una confirmación cuando se captura el token.</td></tr>
+        <tr><td><code>storage</code></td><td>Guardar localmente tu token, la API key opcional, el idioma y la alarma.</td></tr>
+        <tr><td><code>notifications</code></td><td>Mostrar una confirmación cuando se captura el token y el recordatorio de raid opcional.</td></tr>
+        <tr><td><code>alarms</code></td><td>Programar el recordatorio X minutos antes de una raid, aunque el dashboard esté cerrado.</td></tr>
         <tr><td><code>https://raid-helper.xyz/*</code></td><td>Llamar a la API de Raid Helper con tus propias credenciales.</td></tr>
       </tbody>
     </table>

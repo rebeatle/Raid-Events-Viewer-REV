@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raid Events Viewer - REV — Info</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body class="info-page">
+
+  <!-- Language toggle -->
+  <div class="info-lang">
+    <button class="btn-ghost" id="btn-es" type="button">ES</button>
+    <button class="btn-ghost" id="btn-en" type="button">EN</button>
+  </div>
+
+  <header class="info-header">
+    <h1>⚔ Raid Events Viewer - REV</h1>
+    <p class="info-version"><span data-i18n="infoVersionLabel"></span> <span id="info-version"></span></p>
+    <p class="info-badge" data-i18n="infoBadge"></p>
+    <p class="info-tagline" data-i18n="infoTagline"></p>
+  </header>
+
+  <main class="info-cards">
+
+    <!-- Lo más importante: privacidad -->
+    <section class="info-card info-card--highlight">
+      <h2>🔒 <span data-i18n="infoPrivacyTitle"></span></h2>
+      <p data-i18n="infoPrivacyBody"></p>
+      <p class="info-note" data-i18n="infoPrivacyWipe"></p>
+    </section>
+
+    <!-- Modo de uso -->
+    <section class="info-card">
+      <h2>🚀 <span data-i18n="infoUsageTitle"></span></h2>
+      <ol class="info-list">
+        <li data-i18n="infoUsage1"></li>
+        <li data-i18n="infoUsage2"></li>
+        <li data-i18n="infoUsage3"></li>
+        <li data-i18n="infoUsage4"></li>
+      </ol>
+      <p class="info-note" data-i18n="infoUsageTip"></p>
+    </section>
+
+    <!-- Permisos -->
+    <section class="info-card">
+      <h2>🛡 <span data-i18n="infoPermsTitle"></span></h2>
+      <ul class="info-list">
+        <li data-i18n="infoPermStorage"></li>
+        <li data-i18n="infoPermNotif"></li>
+        <li data-i18n="infoPermAlarms"></li>
+        <li data-i18n="infoPermHost"></li>
+      </ul>
+      <p class="info-note" data-i18n="infoPermNo"></p>
+    </section>
+
+    <!-- Contacto: bugs y sugerencias (sin mailto) -->
+    <section class="info-card">
+      <h2>✉ <span data-i18n="infoContactTitle"></span></h2>
+      <p data-i18n="infoContactBody"></p>
+      <div class="info-contact">
+        <span class="info-email" id="info-email">rebeatle.dev@gmail.com</span>
+        <button class="btn-secondary" id="btn-copy-email" type="button" data-i18n="infoContactCopy"></button>
+      </div>
+      <p data-i18n="infoCommunityBody"></p>
+      <div class="info-contact">
+        <a class="btn-secondary info-discord" id="info-discord" href="https://discord.gg/UP2bFvBSYp" target="_blank" rel="noopener" data-i18n="infoCommunityBtn"></a>
+      </div>
+      <p class="info-note" data-i18n="infoContactNote"></p>
+    </section>
+
+    <!-- Créditos y aviso legal -->
+    <section class="info-card">
+      <h2>📄 <span data-i18n="infoCreditsTitle"></span></h2>
+      <p data-i18n="infoCreditsBody"></p>
+      <p class="info-note" data-i18n="infoCreditsNoAffil"></p>
+      <p class="info-note"><a href="https://raid-helper.xyz" target="_blank" rel="noopener">raid-helper.xyz</a></p>
+    </section>
+
+  </main>
+
+  <footer class="info-footer" data-i18n="infoFooter"></footer>
+
+  <script type="module" src="info.js"></script>
+</body>
+</html>

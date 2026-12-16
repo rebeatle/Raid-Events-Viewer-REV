@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Raid Events Viewer - REV</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body class="popup">
+
+  <header class="popup-header">
+    <h1>⚔ Raid Events Viewer - REV</h1>
+    <span class="popup-version" id="popup-version"></span>
+  </header>
+
+  <section class="popup-status">
+    <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+    <div class="status-text">
+      <strong id="status-title"></strong>
+      <span id="status-sub"></span>
+    </div>
+  </section>
+
+  <p class="popup-hint" id="popup-hint"></p>
+  <p class="popup-hint hidden" id="popup-wow-hint"></p>
+  <button type="button" class="btn-secondary popup-wow-btn hidden" id="btn-wow-reconnect"></button>
+
+  <div class="popup-actions">
+    <button type="button" class="btn-primary" id="btn-dashboard"></button>
+    <button type="button" class="btn-secondary" id="btn-config"></button>
+  </div>
+
+  <button type="button" class="btn-ghost popup-info-btn" id="btn-info"></button>
+
+  <footer class="popup-footer">
+    <a class="popup-discord" id="popup-discord" href="https://discord.gg/UP2bFvBSYp" target="_blank" rel="noopener"></a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

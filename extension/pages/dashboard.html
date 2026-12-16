@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚔ Raid Events Viewer - REV</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body class="app-layout">
+
+  <!-- ── Header ── -->
+  <header class="app-header">
+    <h1>⚔ Raid Events Viewer - REV</h1>
+    <div class="header-actions">
+      <span class="status-badge" id="status-badge">⏳</span>
+      <button class="alarm-badge hidden" id="alarm-badge" type="button"></button>
+      <button class="btn-ghost" id="btn-reload" type="button">🔄 <span data-i18n="recargar"></span></button>
+      <button class="btn-ghost" id="btn-config" type="button">⚙ <span data-i18n="configuracion"></span></button>
+      <button class="btn-ghost" id="btn-info" type="button">ℹ <span data-i18n="btnInfo"></span></button>
+      <button class="btn-ghost" id="btn-lang" type="button">🌐</button>
+    </div>
+  </header>
+
+  <!-- ── Estado de carga / auto-refresh ── -->
+  <div class="load-status" id="load-status">
+    <span class="load-status-icon" id="load-status-icon">⏳</span>
+    <div class="load-status-text">
+      <span id="load-status-main"></span>
+      <span class="load-status-hint hidden" id="load-status-hint"></span>
+    </div>
+    <span class="load-status-countdown" id="load-status-countdown"></span>
+    <button class="btn-ghost hidden" id="load-status-retry" type="button" data-i18n="loadRetryNow"></button>
+  </div>
+
+  <!-- ── Exportar a WoW (Parte A: extensión → addon) ── -->
+  <section class="wow-panel" id="wow-panel">
+    <div class="wow-panel-row">
+      <label class="wow-toggle" for="wow-enabled">
+        <input type="checkbox" id="wow-enabled">
+        <span data-i18n="wowTitle"></span>
+      </label>
+      <span class="wow-state" id="wow-state"></span>
+      <button class="btn-ghost" id="wow-folder" type="button"></button>
+    </div>
+    <div class="wow-panel-row wow-roster-row" id="wow-roster-row">
+      <label class="wow-toggle" for="wow-roster">
+        <input type="checkbox" id="wow-roster">
+        <span data-i18n="wowRoster"></span>
+      </label>
+      <label class="wow-scope" for="wow-roster-scope">
+        <span data-i18n="wowRosterScope"></span>
+        <select id="wow-roster-scope" disabled>
+          <option value="mine" data-i18n-opt="wowScopeMine"></option>
+          <option value="all"  data-i18n-opt="wowScopeAll"></option>
+        </select>
+      </label>
+    </div>
+    <p class="wow-help" data-i18n="wowHelp"></p>
+    <p class="wow-help" id="wow-roster-help"></p>
+  </section>
+
+  <!-- ── Aviso: falta la API key (la columna Inscrito no puede funcionar) ── -->
+  <div class="notice hidden" id="apikey-notice">
+    <span class="notice-icon">💡</span>
+    <div class="notice-text">
+      <strong data-i18n="noticeApikeyTitle"></strong>
+      <span data-i18n="noticeApikeyBody"></span>
+    </div>
+    <button class="btn-ghost" id="notice-help" type="button" data-i18n="noticeApikeyHelp"></button>
+    <button class="btn-ghost notice-close" id="notice-close" type="button">✕</button>
+  </div>
+
+  <!-- ── Filter bar ── -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label for="sel-dias" data-i18n="periodo"></label>
+      <select id="sel-dias">
+        <option value="7"  data-i18n-opt="dias7"></option>
+        <option value="14" data-i18n-opt="dias14"></option>
+        <option value="30" data-i18n-opt="dias30"></option>
+        <option value="0"  data-i18n-opt="diasTodos"></option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="sel-servidor" data-i18n="servidor"></label>
+      <select id="sel-servidor">
+        <option value="" data-i18n-opt="todosServ"></option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="inp-buscar" data-i18n="buscar"></label>
+      <input type="text" id="inp-buscar" autocomplete="off">
+    </div>
+    <div class="filter-group">
+      <label for="inp-fecha" data-i18n="fecha"></label>
+      <input type="text" id="inp-fecha" autocomplete="off">
+    </div>
+  </div>
+
+  <!-- ── Table area ── -->
+  <div class="table-wrapper" id="table-wrapper">
+
+    <div class="loading-overlay hidden" id="loading-overlay">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="empty-state hidden" id="empty-state">
+      <span id="empty-msg"></span>
+    </div>
+
+    <table id="eventos-table">
+      <thead>
+        <tr>
+          <th data-i18n="colInscrito"></th>
+          <th data-i18n="colFecha"></th>
+          <th data-i18n="colHora"></th>
+          <th data-i18n="colServidor"></th>
+          <th data-i18n="colRaid"></th>
+          <th data-i18n="colPartic"></th>
+          <th data-i18n="colRol"></th>
+        </tr>
+      </thead>
+      <tbody id="eventos-body"></tbody>
+    </table>
+
+  </div>
+
+  <!-- ── Modal ── -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="modal-close" type="button">✕ ESC</button>
+      <div class="modal-content" id="modal-content">
+        <div class="spinner spinner-center"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

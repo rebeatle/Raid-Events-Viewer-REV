@@ -1,0 +1,16 @@
+# Build artifacts
+*.zip
+dist/
+build/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local data
+*.log
+Data.lua
+!addon/RaidEventsViewer/Data.lua
