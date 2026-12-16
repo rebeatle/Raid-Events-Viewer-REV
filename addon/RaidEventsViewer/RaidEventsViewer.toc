@@ -4,9 +4,11 @@
 ## Notes: Muestra en el juego tus raids de Raid Helper (HUD, lista, cambios y alarma). Se alimenta de Data.lua, generado por la extension de Chrome "Raid Events Viewer - REV".
 ## Notes-esES: Muestra en el juego tus raids de Raid Helper (HUD, lista, cambios y alarma). Se alimenta de Data.lua, generado por la extension de Chrome "Raid Events Viewer - REV".
 ## Author: rebeatle
-## Version: 0.1.0
+## Version: 1.0.0
 ## SavedVariables: RaidEventsViewerDB
 ## X-Category: Raid
+## X-License: GPL-3.0
+## X-Website: https://github.com/rebeatle/Raid-Events-Viewer-REV
 
 Locales.lua
 Core.lua

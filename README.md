@@ -30,7 +30,8 @@ Raid Helper y todo lo demás se queda en tu máquina.
 
 ## Instalación — addon de WoW
 
-1. Copiá la carpeta `addon/RaidEventsViewer` a `<WoW>\Interface\AddOns\`.
+1. Descargá **`RaidEventsViewer-1.0.0.zip`** desde [Releases](../../releases/latest) y descomprimilo
+   en `<WoW>\Interface\AddOns\` (o copiá la carpeta `addon/RaidEventsViewer` del repo).
 2. En la extensión, activá **Exportar a WoW** y elegí esa misma carpeta (una sola vez).
 3. Entrá al juego o escribí `/reload`. Con `/rev demo` podés ver la interfaz con datos de ejemplo.
 
