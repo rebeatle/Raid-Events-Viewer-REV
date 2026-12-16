@@ -38,6 +38,11 @@ Raid Helper y todo lo demás se queda en tu máquina.
 El addon lee `Data.lua`, que la extensión reescribe mientras Chrome esté abierto y con permiso
 de escritura sobre esa carpeta. Requiere el cliente **3.3.5a** (Interface 30300).
 
+**Capturas del addon:**
+
+![Ventana principal del addon](screenshots/07-addon-principal.png)
+![Ventana de detalle con roster](screenshots/08-addon-detalle.png)
+
 ## Privacidad
 
 - No hay servidores intermedios: la extensión consulta la API de Raid Helper y guarda todo en
