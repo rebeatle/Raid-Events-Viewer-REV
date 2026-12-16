@@ -22,6 +22,8 @@ Raid Helper y todo lo demás se queda en tu máquina.
 - **Roster opcional**: además de la lista, la extensión puede enviar el detalle y el roster de
   los anotados (por defecto, solo de las raids en las que estás inscrito).
 
+![Panel Exportar a WoW](screenshots/06-exportar-wow.png)
+
 ## Instalación — extensión
 
 1. Instalá **Raid Events Viewer - REV** desde la Chrome Web Store.
